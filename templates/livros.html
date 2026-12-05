@@ -46,6 +46,31 @@
             border-bottom: 1px solid #ddd;
             text-align: left;
         }
+
+
+        .acessibilidade {
+            margin: 15px 0 20px;
+            padding: 12px;
+            background: #e8f2ec;
+            border-radius: 8px;
+        }
+
+        .acessibilidade button {
+            padding: 10px 16px;
+            margin-right: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid #247a50;
+            border-radius: 6px;
+            background: white;
+            color: #174d32;
+        }
+
+        .acessibilidade button:focus {
+            outline: 3px solid #111;
+            outline-offset: 3px;
+        }
+
     </style>
 </head>
 
@@ -56,6 +81,22 @@
     <h1>LivroFácil Escolar</h1>
 
     <h2>Consultar livros</h2>
+
+    <div class="acessibilidade" aria-label="Controles de acessibilidade">
+    <strong>Acessibilidade — Tamanho do texto:</strong>
+
+    <button type="button" onclick="alterarFonte(-1)" aria-label="Diminuir tamanho do texto">
+        A−
+    </button>
+
+    <button type="button" onclick="alterarFonte(1)" aria-label="Aumentar tamanho do texto">
+        A+
+    </button>
+
+    <button type="button" onclick="restaurarFonte()">
+        Restaurar
+    </button>
+</div>
 
     <a class="botao" href="/livros/cadastrar">
         + Cadastrar novo livro
@@ -111,6 +152,38 @@
     </p>
 
 </div>
+
+<script>
+    let tamanhoFonte = 16;
+
+    function alterarFonte(valor) {
+        tamanhoFonte += valor * 2;
+
+        if (tamanhoFonte < 12) {
+            tamanhoFonte = 12;
+        }
+
+        if (tamanhoFonte > 26) {
+            tamanhoFonte = 26;
+        }
+
+        document.querySelectorAll(
+            '.container h1, .container h2, .container p, .container table, .container a, .container button'
+        ).forEach(elemento => {
+            elemento.style.fontSize = tamanhoFonte + 'px';
+        });
+    }
+
+    function restaurarFonte() {
+        tamanhoFonte = 16;
+
+        document.querySelectorAll(
+            '.container h1, .container h2, .container p, .container table, .container a, .container button'
+        ).forEach(elemento => {
+            elemento.style.fontSize = '';
+        });
+    }
+</script>
 
 </body>
 </html>
